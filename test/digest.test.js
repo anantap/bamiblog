@@ -61,6 +61,12 @@ describe("digestEmail", () => {
     expect(on(27)).not.toContain("Monday mood");
   });
 
+  it("says so in a week without noodles, and still links the site", () => {
+    const { subject, body } = digestEmail([], "https://bami.blog", Date.UTC(2026, 10, 30, 6));
+    expect(subject).toBe("weekly ingest");
+    expect(body).toBe('<img src="https://bami.blog/logo-email.png" alt="bami.blog" width="200" height="96" />\n\nNo noodles this week.\n\n---\n\nAll the noods: [bami.blog](https://bami.blog)');
+  });
+
   it("leaves out an empty review and location", () => {
     const { body } = digestEmail([noodle(8, 0)], "https://bami.blog", Date.UTC(2026, 10, 2, 6));
     expect(body).toBe('<img src="https://bami.blog/logo-email.png" alt="bami.blog" width="200" height="96" />\n\n## 008 · 🇮🇩 Indomie — Mi Goreng\n\n06.10.26\n\n![🇮🇩 Indomie — Mi Goreng](https://blob.example/8.jpg)\n\n---\n\nAll the noods: [bami.blog](https://bami.blog)');

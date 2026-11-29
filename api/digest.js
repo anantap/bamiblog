@@ -10,7 +10,7 @@ function isCron(req) {
   return Boolean(secret) && checkPassword(req.headers.authorization, `Bearer ${secret}`);
 }
 
-// The weekly email (vercel.json runs it Monday morning). Logged in, ?mode=preview shows what would go out as JSON,
+// The weekly email (vercel.json runs it Monday morning), also in weeks without noodles. Logged in, ?mode=preview shows what would go out as JSON,
 // ?mode=html shows it rendered as an email, and ?mode=draft saves it as a draft in Buttondown; none of them send.
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -30,12 +30,7 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const now = Date.now();
   const since = await store.lastDigest();
-  const entries = newSince(await store.list(), since, now);
-  if (entries.length === 0) {
-    if (mode === "html") return sendPage(res, emailPage({}, "Nothing new since the last email, so there's no email to show yet."));
-    res.status(200).json({ mode, count: 0, sent: false, since });
-    return;
-  }
+  const entries = newSince(await store.list(), since, now); // none at all still sends, saying so
 
   const extra = pickExtra(await store.listExtras(), now);
   const email = digestEmail(entries, process.env.SITE_URL || "https://bami.blog", now, extra);
