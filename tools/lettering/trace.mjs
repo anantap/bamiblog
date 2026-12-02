@@ -1,7 +1,7 @@
 // Bakes softened lettering into plain paths: browsers draw the --soft filter at screen resolution, which leaves
 // stair-stepped edges, so instead the rounding is traced once here, finely, into smooth outlines.
 //
-//     node tools/lettering/trace.mjs public/lettering/bamiversary.svg
+//     node tools/lettering/trace.mjs public/lettering/miewind.svg
 //
 // Each letter is drawn on its own, blurred but not yet sharpened, at SCALE pixels per logo unit. The edge the
 // filter would make is where that blur crosses LEVEL, and marching squares follows that line between pixels.

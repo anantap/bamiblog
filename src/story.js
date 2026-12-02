@@ -1,4 +1,4 @@
-// The story of the year on /bamiversary/: how it started, then a sentence ahead of each part, worked out from the
+// The story of the year on /miewind/: how it started, then a sentence ahead of each part, worked out from the
 // noodles so it stays true as more come in.
 import { brands, facts } from "./facts.js";
 import { formatDate, padNumber, title } from "./format.js";

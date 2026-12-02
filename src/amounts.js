@@ -1,4 +1,4 @@
-// Two of the year's amounts on /bamiversary/, drawn to show how much they are: all the noodles as one noodle a pixel
+// Two of the year's amounts on /miewind/, drawn to show how much they are: all the noodles as one noodle a pixel
 // a meter long, snaking back and forth with a mark every kilometer, and all the soup cooling an AI data center.
 import { svg } from "./charts.js";
 import { h } from "./dom.js";
