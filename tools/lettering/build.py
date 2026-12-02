@@ -2,7 +2,7 @@
 
     python3 tools/lettering/build.py "send noods" public/lettering/send-noods.svg
     python3 tools/lettering/build.py --outline "about" public/lettering/about-outline.svg
-    python3 tools/lettering/build.py --gap=0 --arc=32 --soft=2 "bamiversary" public/lettering/bamiversary.svg
+    python3 tools/lettering/build.py --gap=0 --arc=26 --soft=2 "miewind" public/lettering/miewind.svg
     python3 tools/lettering/build.py --gap=0 --arc=16 --soft=2 "the" public/lettering/the.svg
     python3 tools/lettering/build.py --gap=0 --soft=2 "bami" public/lettering/bami.svg
 

@@ -1,4 +1,4 @@
-// Noodle real estate on /bamiversary/: a treemap of brands and their flavours, drawn to fill its box.
+// Noodle real estate on /miewind/: a treemap of brands and their flavours, drawn to fill its box.
 import { brands } from "./facts.js";
 
 const NS = "http://www.w3.org/2000/svg";
