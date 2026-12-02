@@ -197,7 +197,7 @@ button {
   color: var(--muted);
 }
 
-/* miewind, the year in noodles, at /miewind/ (not linked yet) */
+/* The Miewind, the year in noodles, at /miewind/ (not linked yet) */
 
 .map-page {
   --accent-light: #f19d8a;
@@ -261,8 +261,7 @@ button {
   background: var(--card);
 }
 
-/* "bami.blog miewind": the logo, and "miewind" drawn from its own shapes (tools/lettering), big in the middle of the
-   first screen. */
+/* "the miewind", drawn from the logo's own shapes (tools/lettering), big in the middle of the first screen. */
 .panel-intro {
   height: var(--intro);
 }
@@ -288,7 +287,7 @@ button {
 }
 
 /* "miewind" a little narrower than the title's box, so its seven letters are about as big as the old title's eleven;
-   the logo a size down above it, tucked into its arc. */
+   "the" a size down above it, tucked into its arc. */
 .map-title .word,
 .intro-title .word {
   width: 80%;
@@ -297,8 +296,8 @@ button {
 
 .map-title .kicker,
 .intro-title .kicker {
-  width: 24%;
-  margin: 0 auto -2%;
+  width: 20%;
+  margin: 0 auto -6%;
 }
 
 /* The intro (started from src/map.js once its images are in): over a blank page, red fades in with the title in
