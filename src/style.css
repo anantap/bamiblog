@@ -592,9 +592,13 @@ button {
 }
 
 /* Next year in noodles, closing the page (src/new-year.js). */
+.new-year path {
+  stroke-width: 2.4; /* a little thicker than the other noodles, for bold numbers */
+}
+
 .new-year {
   display: block;
-  width: min(100%, 520px);
+  width: min(100%, 560px);
   height: auto;
   margin: 8px auto 0;
 }

@@ -4,9 +4,10 @@ import { svg } from "./charts.js";
 import { cubic, noodle } from "./noodles.js";
 
 const YEAR = "2027";
-const DIGIT = { w: 100, h: 160, gap: 34 }; // each digit's box, and the room between them
-const STRANDS = 9;
-const SPREAD = 2.8; // between the strands
+const DIGIT = { w: 100, h: 160, gap: 44 }; // each digit's box, and the room between them
+const STRANDS = 14;
+const SPREAD = 2.6; // between the strands
+const EDGE = 30; // room around the digits for the bundles' width and loops
 
 // Each digit as one pen stroke in its 100 × 160 box, as points along it (only the digits YEAR needs).
 const line = (a, b) => [a, ...cubic(a, a, b, b)];
@@ -30,7 +31,7 @@ function beside(points, d) {
 
 export function newYear(host) {
   const width = YEAR.length * DIGIT.w + (YEAR.length - 1) * DIGIT.gap;
-  const el = svg("svg", { viewBox: `-8 -8 ${width + 16} ${DIGIT.h + 16}`, class: "new-year", role: "img", "aria-label": YEAR });
+  const el = svg("svg", { viewBox: `${-EDGE} ${-EDGE} ${width + 2 * EDGE} ${DIGIT.h + 2 * EDGE}`, class: "new-year", role: "img", "aria-label": YEAR });
   [...YEAR].forEach((digit, i) => {
     const left = i * (DIGIT.w + DIGIT.gap);
     const stroke = STROKES[digit].map(([x, y]) => [left + x, y]);
