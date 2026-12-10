@@ -465,7 +465,8 @@ button {
 }
 
 .brands .branches path,
-.length-noodle path {
+.length-noodle path,
+.new-year path {
   fill: none;
   stroke: var(--line);
   stroke-width: 1.8;
@@ -588,6 +589,18 @@ button {
   font: 500 clamp(32px, 7vw, 64px)/1 var(--font);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
+}
+
+/* Next year in noodles, closing the page (src/new-year.js). */
+.new-year path {
+  stroke-width: 2.4; /* a little thicker than the other noodles, for bold numbers */
+}
+
+.new-year {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: 8px auto 0;
 }
 
 /* Every pack (src/every-pack.js): all the photos in a square-ish grid as big as the screen allows, and "and more to
