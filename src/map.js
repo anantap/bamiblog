@@ -5,6 +5,7 @@ import { byCountry } from "./map-data.js";
 import { cubic, loose, noodle } from "./noodles.js";
 import { tell } from "./story.js";
 import { everyPack } from "./every-pack.js";
+import { newYear } from "./new-year.js";
 import { amounts } from "./amounts.js";
 import world from "./world.json";
 
@@ -316,6 +317,8 @@ function renderBrands() {
 }
 
 wide.addEventListener("change", () => entries.length && renderBrands());
+
+newYear(document.getElementById("new-year"));
 
 api("/api/entries")
   .then((list) => {
