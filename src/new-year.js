@@ -5,8 +5,8 @@ import { cubic, noodle } from "./noodles.js";
 
 const YEAR = "2027";
 const DIGIT = { w: 100, h: 160, gap: 34 }; // each digit's box, and the room between them
-const STRANDS = 4;
-const SPREAD = 3.2; // between the strands
+const STRANDS = 9;
+const SPREAD = 2.8; // between the strands
 
 // Each digit as one pen stroke in its 100 × 160 box, as points along it (only the digits YEAR needs).
 const line = (a, b) => [a, ...cubic(a, a, b, b)];
