@@ -2,8 +2,9 @@
 // bundle of them laid along its stroke, wiggling and now and then lying in a loop, like the family tree's.
 import { svg } from "./charts.js";
 import { cubic, noodle } from "./noodles.js";
+import { UNTIL } from "./story.js";
 
-const YEAR = "2027";
+const YEAR = String(Number(UNTIL.slice(0, 4)) + 1);
 const DIGIT = { w: 100, h: 160, gap: 44 }; // each digit's box, and the room between them
 const STRANDS = 14;
 const SPREAD = 2.6; // between the strands

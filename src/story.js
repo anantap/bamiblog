@@ -14,6 +14,9 @@ export const DATA_CENTER = 2_000_000 / 86_400;
 // How long the soup would cool one for, in whole seconds.
 export const coolingSeconds = (liters) => Math.round(liters / DATA_CENTER);
 
+// The Miewind is the year up to and including this day: noodles after it are next year's.
+export const UNTIL = "2026-12-31";
+
 // The sentences, by the part they open; null with no noodles.
 export function storyLines(entries) {
   if (!entries.length) return null;
