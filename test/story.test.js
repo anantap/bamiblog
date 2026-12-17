@@ -16,6 +16,8 @@ describe("storyLines", () => {
     expect(lines.brands).toBe("2 brands, 3 flavours. Some only once, some again and again.");
     expect(lines.estate).toBe("Indomie alone took up 75% of the year.");
     expect(lines.every).toBe("And here they all are, 4 packs.");
+    expect(lines.end).toBe("The last noodle of the year.");
+    expect([lines.first.number, lines.last.number]).toEqual([1, 4]);
     expect(lines.meters).toBe("All together, that's 200 meters of noodles.");
     expect(lines.soup).toBe("And 1 liter of soup: enough to cool an AI data center for less than a second.");
   });

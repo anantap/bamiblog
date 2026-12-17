@@ -1,5 +1,5 @@
 // The story of the year on /miewind/: how it started, then a sentence ahead of each part, worked out from the
-// noodles so it stays true as more come in.
+// noodles so it stays true as more come in, and the last noodle of the year at the end.
 import { brands, facts } from "./facts.js";
 import { formatDate, padNumber, title } from "./format.js";
 import { byCountry } from "./map-data.js";
@@ -18,7 +18,7 @@ export const coolingSeconds = (liters) => Math.round(liters / DATA_CENTER);
 export function storyLines(entries) {
   if (!entries.length) return null;
   const byNumber = [...entries].sort((a, b) => a.number - b.number);
-  const first = byNumber[0];
+  const first = byNumber[0], last = byNumber.at(-1);
   const countries = [...byCountry(entries)].sort((a, b) => b[1].length - a[1].length);
   const all = brands(entries);
   const top = all[0];
@@ -38,7 +38,9 @@ export function storyLines(entries) {
     soup: !liters ? "And not a drop of soup." : `And ${plural(liters, "liter")} of soup: enough to cool an AI data center for ${coolingSeconds(liters) ? plural(coolingSeconds(liters), "second") : "less than a second"}.`,
     estate: all.length > 1 ? `${top.brand} alone took up ${Math.round((top.count / entries.length) * 100)}% of the year.` : `${top.brand} took up the whole year.`,
     every: `And here they all are, ${plural(entries.length, "pack")}.`,
+    end: "The last noodle of the year.",
     first,
+    last,
   };
 }
 
@@ -64,8 +66,15 @@ export function tell(entries) {
   if (!lines) return;
   const text = (id, value) => (document.getElementById(id).textContent = value);
   text("story-start", lines.start);
-  Object.assign(document.getElementById("first-photo"), { src: lines.first.photo, alt: title(lines.first) });
-  text("first-number", `#${padNumber(lines.first.number)} ${pack(lines.first)} · ${formatDate(lines.first.date)}`);
+  // Pack #1 at the start, and the newest at the end (when there's more than one).
+  const show = (which, entry) => {
+    Object.assign(document.getElementById(`${which}-photo`), { src: entry.photo, alt: title(entry) });
+    text(`${which}-number`, `#${padNumber(entry.number)} ${pack(entry)} · ${formatDate(entry.date)}`);
+  };
+  show("first", lines.first);
+  show("last", lines.last);
+  text("story-end", lines.end);
+  document.getElementById("last-one").hidden = lines.last === lines.first;
   text("story-map", lines.map);
   againAndAgain(document.getElementById("story-brands"), lines.brands);
   text("story-estate", lines.estate);

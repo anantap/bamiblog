@@ -251,7 +251,7 @@ button {
   display: none;
 }
 
-/* Pack #1 at the start. */
+/* Pack #1 at the start, and the last pack of the year at the end. */
 .chapter-photo {
   display: block;
   width: min(40svh, 64vw);
