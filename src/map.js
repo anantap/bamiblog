@@ -3,7 +3,7 @@ import { brands } from "./facts.js";
 import { svg, treemap } from "./charts.js";
 import { byCountry } from "./map-data.js";
 import { cubic, loose, noodle } from "./noodles.js";
-import { tell } from "./story.js";
+import { tell, UNTIL } from "./story.js";
 import { everyPack } from "./every-pack.js";
 import { newYear } from "./new-year.js";
 import { amounts } from "./amounts.js";
@@ -322,7 +322,7 @@ newYear(document.getElementById("new-year"));
 
 api("/api/entries")
   .then((list) => {
-    entries = list;
+    entries = list.filter((e) => e.date <= UNTIL); // the year, from the very first noodle up to UNTIL
     tell(entries); // first, so the parts are drawn to fit around their sentences
     renderBrands();
     render();
