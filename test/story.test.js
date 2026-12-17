@@ -10,7 +10,7 @@ describe("storyLines", () => {
       pack(1, "2025-10-07", "Indomie", "Mi Goreng", "ID"),
       pack(2, "2025-11-02", "Indomie", "Soto Mie", "ID"),
       pack(4, "2026-10-03", "Indomie", "Mi Goreng", "ID"),
-    ]);
+    ], "2027-01-05");
     expect(lines.start).toBe("It started with a pan, a stove, 300ml water and an idea.");
     expect(lines.map).toBe("Then came 4 noodles from 2 countries, most of them from Indonesia.");
     expect(lines.brands).toBe("2 brands, 3 flavours. Some only once, some again and again.");
@@ -25,6 +25,13 @@ describe("storyLines", () => {
   it("says when no country has more than half", () => {
     const lines = storyLines([pack(1, "2025-10-07", "Mama", "Tom Yum", "TH"), pack(2, "2025-10-08", "Nissin", "", "JP"), pack(3, "2025-10-09", "Nissin", "", "JP"), pack(4, "2025-10-10", "Shin", "", "KR")]);
     expect(lines.map).toBe("Then came 4 noodles from 3 countries, the most from Japan.");
+  });
+
+  it("calls the last noodle the latest so far until the year is over", () => {
+    const year = [pack(1, "2025-10-07", "Indomie", "", "ID"), pack(2, "2026-12-20", "Nissin", "", "JP")];
+    expect(storyLines(year, "2026-12-22").end).toBe("The latest noodle, so far.");
+    expect(storyLines(year, "2026-12-31").end).toBe("The latest noodle, so far.");
+    expect(storyLines(year, "2027-01-01").end).toBe("The last noodle of the year.");
   });
 
   it("tells a year of one pack, and nothing at all without noodles", () => {

@@ -17,8 +17,12 @@ export const coolingSeconds = (liters) => Math.round(liters / DATA_CENTER);
 // The Miewind is the year up to and including this day: noodles after it are next year's.
 export const UNTIL = "2026-12-31";
 
-// The sentences, by the part they open; null with no noodles.
-export function storyLines(entries) {
+// Today, as YYYY-MM-DD where the reader is.
+const localToday = () => new Date().toLocaleDateString("sv");
+
+// The sentences, by the part they open; null with no noodles. Until the year is over, its last noodle is only the
+// latest so far.
+export function storyLines(entries, today = localToday()) {
   if (!entries.length) return null;
   const byNumber = [...entries].sort((a, b) => a.number - b.number);
   const first = byNumber[0], last = byNumber.at(-1);
@@ -41,7 +45,7 @@ export function storyLines(entries) {
     soup: !liters ? "And not a drop of soup." : `And ${plural(liters, "liter")} of soup: enough to cool an AI data center for ${coolingSeconds(liters) ? plural(coolingSeconds(liters), "second") : "less than a second"}.`,
     estate: all.length > 1 ? `${top.brand} alone took up ${Math.round((top.count / entries.length) * 100)}% of the year.` : `${top.brand} took up the whole year.`,
     every: `And here they all are, ${plural(entries.length, "pack")}.`,
-    end: "The last noodle of the year.",
+    end: today <= UNTIL ? "The latest noodle, so far." : "The last noodle of the year.",
     first,
     last,
   };
